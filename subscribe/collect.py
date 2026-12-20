@@ -110,8 +110,11 @@ def assign(
     )
 
     # 仅更新已有订阅
-    if tasks and kwargs.get("refresh", False):
-        logger.info("skip registering new accounts, will use existing subscriptions for refreshing")
+    if kwargs.get("refresh", False):
+        if tasks:
+            logger.info("skip registering new accounts, will use existing subscriptions for refreshing")
+        else:
+            logger.info("no existing subscriptions, skip full collection in refresh mode")
         return tasks
 
     records: dict[str, AirportRecord] = {}
