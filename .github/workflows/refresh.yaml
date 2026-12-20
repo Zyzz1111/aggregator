@@ -16,6 +16,7 @@ env:
 jobs:
   process:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,3 +49,4 @@ jobs:
         run: python -u subscribe/collect.py --all --refresh --overwrite -t clash v2ray singbox ss ssr
       - name: Timestamp
         run: date
+        
